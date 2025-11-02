@@ -1,0 +1,26 @@
+services:
+  gateway:
+    build: ./gateway
+    ports: ["8080:3000"]
+    environment:
+      AUTH_URL: http://auth:3000
+      PRODUCTS_URL: http://products:3000
+      CART_URL: http://cart:3000
+      ORDERS_URL: http://orders:3000
+    depends_on:
+      - auth
+      - products
+      - cart
+      - orders
+
+  auth:
+    build: ./services/auth
+
+  products:
+    build: ./services/products
+
+  cart:
+    build: ./services/cart
+
+  orders:
+    build: ./services/orders
